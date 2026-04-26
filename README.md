@@ -31,7 +31,7 @@ Backend API (FastAPI)
 ## Structura proiectului
 
 ```text
-reverse-proxy-project/
+Proiect_SAC/
 │
 ├── Proxy_app/
 │   ├── main.py
