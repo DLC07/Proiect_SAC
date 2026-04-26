@@ -7,3 +7,4 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger("reverse_proxy")
+security_logger = logging.getLogger("security")

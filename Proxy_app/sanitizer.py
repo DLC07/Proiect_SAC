@@ -1,6 +1,7 @@
 import re
 from fastapi import HTTPException
 
+from Proxy_app.logger import security_logger
 
 def sanitize_note(note: str | None) -> str | None:
     if note is None:
@@ -18,6 +19,10 @@ def sanitize_note(note: str | None) -> str | None:
 
     for pattern in suspicious_patterns:
         if re.search(pattern, cleaned_note, re.IGNORECASE):
+            security_logger.warning(
+                f"[SECURITY] Suspicious input detected in note field | pattern={pattern}"
+            )
+
             raise HTTPException(
                 status_code=400,
                 detail="Invalid input detected in note field"

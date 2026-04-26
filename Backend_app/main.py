@@ -1,14 +1,7 @@
 from fastapi import FastAPI
 from Backend_app.models import Product, OrderRequest, OrderResponse
-
+from Backend_app.data import PRODUCTS
 app = FastAPI(title="Backend API", version="1.0.0")
-
-
-PRODUCTS = [
-    Product(id=1, name="Laptop", price=6500.0),
-    Product(id=2, name="Mouse", price=600.0),
-    Product(id=3, name="Keyboard", price=560.0),
-]
 
 
 @app.get("/health")

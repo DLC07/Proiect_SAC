@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Request, Response, Depends
 
 from Proxy_app.forwarder import forward_request
-from Proxy_app.auth import verify_jwt_token, create_access_token
+from Proxy_app.auth import verify_jwt_token, create_access_token, require_admin
 from Proxy_app.rate_limiter import check_rate_limit
 from Proxy_app.models import OrderRequest
 from Proxy_app.sanitizer import sanitize_note
@@ -28,11 +28,12 @@ async def generate_token(
     request: Request,
     rate_limit: bool = Depends(check_rate_limit)
 ):
-    token = create_access_token(username="test_user")
+    token = create_access_token(username="test_user", role="admin")
 
     return {
         "access_token": token,
-        "token_type": "bearer"
+        "token_type": "bearer",
+        "role": "admin"
     }
 
 
@@ -72,6 +73,8 @@ async def proxy_orders(
     rate_limit: bool = Depends(check_rate_limit),
     token_payload: dict = Depends(verify_jwt_token)
 ):
+    require_admin(token_payload)
+
     sanitized_order = {
         "product_id": order.product_id,
         "quantity": order.quantity,
